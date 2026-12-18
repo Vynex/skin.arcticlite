@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Library search: type in the edit box, results rows are library lists filtered by its text -->
+<window type="window" id="1105">
+    <onload>ClearProperty(Background.ShowOverlay,Home)</onload>
+    <onload>Skin.Reset(Search.Query)</onload>
+    <onload>ClearProperty(HubCycle.Focus,Home)</onload>
+    <include>Action_Blur_Onload</include>
+    <menucontrol>300</menucontrol>
+    <include content="Object_DefaultControl">
+        <param name="defaultcontrol">3001</param>
+        <param name="always">false</param>
+    </include>
+    <controls>
+        <include>Info_Meta_Ratings_Counters</include>
+        <include content="MultiSearch">
+            <param name="id">200</param>
+        </include>
+    </controls>
+</window>

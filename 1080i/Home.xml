@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <include>Action_Lite_InitSettings</include>
+    <onload>ClearProperty(HubCycle.Focus,Home)</onload>
+    <include>Action_ButtonMenu_Onload</include>
+    <include>Action_Blur_Onload</include>
+    <include content="Hub_Onload_Window">
+        <param name="window">Home</param>
+    </include>
+    <menucontrol>300</menucontrol>
+    <include content="Object_DefaultControl">
+        <param name="defaultcontrol">400</param>
+        <param name="always">false</param>
+    </include>
+    <controls>
+        <include>Info_Meta_Ratings_Counters</include>
+        <include content="Hub_Window">
+            <param name="window">home</param>
+        </include>
+    </controls>
+</window>

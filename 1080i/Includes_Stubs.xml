@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<includes>
+  <include name="DialogCustom_SearchStyles_Select" />
+  <include name="DialogSetupWizard_Card" />
+  <include name="DialogSetupWizard_Content_WidgetSets" />
+  <include name="DialogSetupWizard_Shape" />
+  <expression name="DialogShortcuts_IsWidgetMode_Expression">false</expression>
+</includes>

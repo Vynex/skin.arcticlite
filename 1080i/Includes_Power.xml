@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+  <!-- Power screen: the third sidebar entry as a screen of its own, built like the Search screen.
+       One row of cards under a title block that follows the focused card -->
+
+  <include name="Power_Cards">
+    <content>
+      <item>
+        <label>$LOCALIZE[5]</label>
+        <label2>Configure Kodi, your library and this skin</label2>
+        <icon>special://skin/extras/icons/settings.png</icon>
+        <thumb>special://skin/extras/icons/settings.png</thumb>
+        <onclick>ActivateWindow(settings)</onclick>
+      </item>
+      <item>
+        <label>$LOCALIZE[1036]</label>
+        <label2>Quick access to the items you starred</label2>
+        <icon>special://skin/extras/icons/favourites2.png</icon>
+        <thumb>special://skin/extras/icons/favourites2.png</thumb>
+        <onclick>ActivateWindow(1160)</onclick>
+      </item>
+      <item>
+        <label>$LOCALIZE[7]</label>
+        <label2>Browse and manage files and network sources</label2>
+        <icon>special://skin/extras/icons/filebox.png</icon>
+        <thumb>special://skin/extras/icons/filebox.png</thumb>
+        <onclick>ActivateWindow(filemanager)</onclick>
+      </item>
+      <item>
+        <label>$LOCALIZE[13009]</label>
+        <label2>Close Kodi</label2>
+        <icon>special://skin/extras/icons/power.png</icon>
+        <thumb>special://skin/extras/icons/power.png</thumb>
+        <onclick>Quit()</onclick>
+      </item>
+    </content>
+  </include>
+
+  <!-- Sidebar rail. Same moves as the Home rail: Up goes to the previous screen, Down has nowhere to go -->
+  <include name="Power_Control">
+    <definition>
+      <include>Home_ControlList</include>
+      <control type="button" id="300">
+        <top>-1000</top>
+        <height>10</height>
+        <texturenofocus />
+        <texturefocus />
+        <onup>SetProperty(HubCycle.Focus,Bottom,Home)</onup>
+        <onup>$INFO[Container(399).ListItem(-1).Property(action)]</onup>
+        <ondown>$INFO[Container(399).ListItem(1).Property(action)]</ondown>
+        <onleft>SetProperty(Bumper.Direction,Left,Home)</onleft>
+        <onleft>ActivateWindow(1181)</onleft>
+        <onright>501</onright>
+        <onfocus>SetProperty(HomeSwitcher.IsVisible,True,Home)</onfocus>
+        <onfocus>ClearProperty(InfoPanel.FullSwitch,Home)</onfocus>
+        <onfocus>ClearProperty(Background.ShowOverlay,Home)</onfocus>
+        <onclick>SetFocus(501)</onclick>
+        <include>Power_OnBack</include>
+      </control>
+    </definition>
+  </include>
+
+  <!-- Back from anywhere on the screen returns to Home, sliding like Up -->
+  <include name="Power_OnBack">
+    <onback>SetProperty(HubCycle.Focus,Bottom,Home)</onback>
+    <onback>ActivateWindow(Home)</onback>
+  </include>
+
+  <!-- Title block that follows the focused card -->
+  <include name="Power_Info">
+    <control type="group">
+      <left>view_pad</left>
+      <top>200</top>
+      <width>info_panel_w</width>
+      <height>420</height>
+      <include>Home_Info_Animation</include>
+      <control type="label">
+        <description>Date and time</description>
+        <top>0</top>
+        <height>40</height>
+        <font>font_main_bold</font>
+        <textcolor>main_fg_30</textcolor>
+        <label>$INFO[System.Date] • $INFO[System.Time]</label>
+        <aligny>center</aligny>
+      </control>
+      <control type="label">
+        <description>Title of the focused card</description>
+        <top>50</top>
+        <height>110</height>
+        <font>font_title_midi</font>
+        <textcolor>main_fg_100</textcolor>
+        <label>$INFO[Container(501).ListItem.Label]</label>
+        <aligny>center</aligny>
+      </control>
+      <control type="label">
+        <description>What the focused card does</description>
+        <top>170</top>
+        <height>50</height>
+        <font>font_main</font>
+        <textcolor>main_fg_70</textcolor>
+        <label>$INFO[Container(501).ListItem.Label2]</label>
+        <aligny>center</aligny>
+      </control>
+    </control>
+  </include>
+
+  <!-- Card with an icon. The skin's own generic card turns white when focused, which hides these white icons,
+       so the card is drawn here and the ring around it comes from the normal landscape layout -->
+  <include name="Layout_Power">
+    <param name="selected">false</param>
+    <definition>
+      <control type="group">
+        <width>$PARAM[item_w]</width>
+        <include content="Layout_Landscape">
+          <param name="selected">$PARAM[selected]</param>
+          <param name="item_w">$PARAM[item_w]</param>
+          <param name="item_h">$PARAM[item_h]</param>
+          <param name="diffuse">$PARAM[diffuse]</param>
+          <param name="icon">$PARAM[icon]</param>
+          <param name="textcolor">$PARAM[textcolor]</param>
+          <param name="shadow_colordiffuse">$PARAM[shadow_colordiffuse]</param>
+          <param name="use_label2">$PARAM[use_label2]</param>
+          <param name="include_generic">false</param>
+          <param name="detailed">false</param>
+          <param name="panel">false</param>
+        </include>
+        <control type="group">
+          <height>$PARAM[item_h]</height>
+          <control type="image">
+            <texture diffuse="$PARAM[diffuse]" colordiffuse="ff232327">common/white.png</texture>
+            <visible>!$PARAM[selected]</visible>
+          </control>
+          <control type="image">
+            <texture diffuse="$PARAM[diffuse]" colordiffuse="ff34343b">common/white.png</texture>
+            <visible>$PARAM[selected]</visible>
+          </control>
+          <control type="image">
+            <centerleft>50%</centerleft>
+            <centertop>50%</centertop>
+            <width>112</width>
+            <height>112</height>
+            <aspectratio>keep</aspectratio>
+            <texture>$INFO[ListItem.Icon]</texture>
+          </control>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <include name="Power_Row">
+    <definition>
+      <include content="Widget_Label">
+        <param name="groupid">7501</param>
+        <param name="id">501</param>
+        <param name="label">System</param>
+        <param name="include">List_Landscape_Row</param>
+        <param name="labelheight">widget_label_h_detailed</param>
+        <param name="visible">true</param>
+        <param name="busy_visible">false</param>
+      </include>
+      <include content="List_Landscape_Row">
+        <param name="id">501</param>
+        <param name="detailed">false</param>
+        <param name="itemlayout_include">Layout_Power</param>
+        <param name="diffuse">diffuse/landscape_w410_h231.png</param>
+        <param name="hidden_button_enabled">false</param>
+        <top>widget_items_t_detailed</top>
+        <height>widget_items_h</height>
+        <onleft>300</onleft>
+        <onfocus>ClearProperty(Background.HideArtwork)</onfocus>
+        <onfocus>ClearProperty(Background.ShowOverlay,Home)</onfocus>
+        <onfocus>ClearProperty(HomeSwitcher.IsVisible,Home)</onfocus>
+        <onfocus>ClearProperty(InfoPanel.FullSwitch,Home)</onfocus>
+        <include>Power_OnBack</include>
+        <include>Power_Cards</include>
+      </include>
+    </definition>
+  </include>
+
+  <include name="PowerScreen">
+    <include>Hub_Window_Background</include>
+    <include>Power_Control</include>
+    <control type="group">
+      <include>Animation_Group_Bumper</include>
+      <control type="group">
+        <include condition="Skin.HasSetting(HomeSwitcher.Vertical)">Hub_Window_Side_Slide</include>
+        <include condition="Skin.HasSetting(HomeSwitcher.Vertical)">Animation_Hub_Cycle</include>
+        <control type="group" id="400">
+          <include>Animation_View_WindowChange</include>
+          <include>Power_Info</include>
+          <include content="Hub_Widgets_Grouplist">
+            <param name="onup">300</param>
+            <param name="bumper">false</param>
+            <include>Power_Row</include>
+          </include>
+        </control>
+      </control>
+      <control type="group">
+        <include condition="Skin.HasSetting(HomeSwitcher.Vertical)">Hub_Window_Side_Slide</include>
+        <include condition="Skin.HasSetting(HomeSwitcher.Vertical)">Hub_VertMenu</include>
+      </control>
+      <control type="group">
+        <include>Furniture_Reposition</include>
+        <visible>!$EXP[Exp_InfoDialogs]</visible>
+        <include>Furniture_Footer_Right</include>
+      </control>
+    </control>
+  </include>
+</includes>

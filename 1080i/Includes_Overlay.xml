@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<includes>
+  <include name="Overlay_InfoLabel">
+    <definition>
+      <control type="button" id="$PARAM[id]">
+        <nested />
+        <texturenofocus colordiffuse="shadow_full">common/white.png</texturenofocus>
+        <textoffsetx>0</textoffsetx>
+        <aligny>center</aligny>
+        <height>40</height>
+        <font>font_tiny</font>
+        <align>left</align>
+        <textcolor>magenta</textcolor>
+        <width>auto</width>
+      </control>
+    </definition>
+  </include>
+</includes>

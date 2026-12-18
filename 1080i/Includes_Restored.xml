@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<includes>
+  <expression name="Exp_MultiSearch_HasResults">Integer.IsGreater(Window.Property(SkinVariables.MultiSearch.Count),0) |!Integer.IsEqual(Container(501).NumItems,0) | !Integer.IsEqual(Container(502).NumItems,0) | !Integer.IsEqual(Container(503).NumItems,0) | !Integer.IsEqual(Container(504).NumItems,0) | !Integer.IsEqual(Container(505).NumItems,0) | !Integer.IsEqual(Container(506).NumItems,0) | !Integer.IsEqual(Container(507).NumItems,0) | !Integer.IsEqual(Container(508).NumItems,0) | !Integer.IsEqual(Container(509).NumItems,0) | !Integer.IsEqual(Container(510).NumItems,0)</expression>
+  <expression name="Exp_MultiSearch_Header_IsHidden">[Skin.HasSetting(HomeSwitcher.DisableHeader) | Skin.HasSetting(HomeSwitcher.Vertical)]</expression>
+  <expression name="Exp_MultiSearch_IsBusy">!String.IsEmpty(Window.Property(SkinVariables.MultiSearch.Busy))</expression>
+  <expression name="Exp_MultiSearch_IsEmpty">!$EXP[Exp_MultiSearch_IsBusy] + !$EXP[Exp_MultiSearch_HasResults]</expression>
+  <expression name="Exp_MultiSearch_Searchbar_IsVisible">!ControlGroup(49).HasFocus() | Control.HasFocus(200)</expression>
+  <include name="Texture_Highlight_Scrollbar_H">
+    <include content="Texture_FocusStyle">
+      <param name="texture">scrollh</param>
+      <param name="border">4</param>
+    </include>
+  </include>
+  <variable name="ColorSelectedInverted">
+    <value condition="!Skin.HasSetting(RevertSelectedText)">ffffffff</value>
+    <value>ff272727</value>
+  </variable>
+  <expression name="DialogContextMenu_RowsAll">[!$EXP[DialogContextMenu_Rows7] + !$EXP[DialogContextMenu_Rows6] + !$EXP[DialogContextMenu_Rows5] + !$EXP[DialogContextMenu_Rows4] + !$EXP[DialogContextMenu_Rows3] + !$EXP[DialogContextMenu_Rows2] + !$EXP[DialogContextMenu_Rows1]]</expression>
+  <variable name="Hub_Shortcut_home">
+    <value condition="!String.IsEmpty(Skin.String(HomeSwitcher.Home.Shortcut.Target))">ActivateWindow($INFO[Skin.String(HomeSwitcher.Home.Shortcut.Target)],$INFO[Skin.String(HomeSwitcher.Home.Shortcut.Path)],return)</value>
+    <value>$INFO[Skin.String(HomeSwitcher.Home.Shortcut.Path)]</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_0">
+    <value condition="Window.IsVisible(1149) + Player.TempoEnabled">0.70</value>
+    <value condition="Window.IsVisible(1149)">RW 32×</value>
+    <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">−1.00</value>
+    <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">−4.0</value>
+    <value condition="$EXP[Exp_DialogSlider_VerticalShift]">−2.0</value>
+    <value condition="$EXP[Exp_DialogSlider_Zoom]">0.4</value>
+    <value condition="$EXP[Exp_DialogSlider_Adjustment]">0</value>
+    <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0</value>
+    <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">0</value>
+    <value condition="$EXP[Exp_DialogSlider_ToneMap]">0</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_10">
+    <value condition="Window.IsVisible(1149) + Player.TempoEnabled">0.80</value>
+    <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">−0.75</value>
+    <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">−3.0</value>
+    <value condition="$EXP[Exp_DialogSlider_VerticalShift]">−1.5</value>
+    <value condition="$EXP[Exp_DialogSlider_Zoom]">0.6</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_16">
+    <value condition="Window.IsVisible(1149)">8×</value>
+    <value condition="$EXP[Exp_DialogSlider_Adjustment]">20</value>
+    <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.2</value>
+    <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">12</value>
+    <value condition="$EXP[Exp_DialogSlider_ToneMap]">1.0</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_20">
+    <value condition="Window.IsVisible(1149) + Player.TempoEnabled">0.90</value>
+    <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">−0.50</value>
+    <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">−2.0</value>
+    <value condition="$EXP[Exp_DialogSlider_VerticalShift]">−1.0</value>
+    <value condition="$EXP[Exp_DialogSlider_Zoom]">0.8</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_24">
+    <value condition="Window.IsVisible(1149)">4×</value>
+    <value condition="$EXP[Exp_DialogSlider_Adjustment]">30</value>
+    <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.3</value>
+    <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">18</value>
+    <value condition="$EXP[Exp_DialogSlider_ToneMap]">1.5</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_32">
+    <value condition="Window.IsVisible(1149)">2×</value>
+    <value condition="$EXP[Exp_DialogSlider_Adjustment]">40</value>
+    <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.4</value>
+    <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">24</value>
+    <value condition="$EXP[Exp_DialogSlider_ToneMap]">2.0</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_40">
+    <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.10</value>
+    <value condition="Window.IsVisible(1149)">1×</value>
+    <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">0</value>
+    <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">0</value>
+    <value condition="$EXP[Exp_DialogSlider_VerticalShift]">0</value>
+    <value condition="$EXP[Exp_DialogSlider_Zoom]">1.2</value>
+    <value condition="$EXP[Exp_DialogSlider_Adjustment]">50</value>
+    <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.5</value>
+    <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">30</value>
+    <value condition="$EXP[Exp_DialogSlider_ToneMap]">2.5</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_48">
+    <value condition="Window.IsVisible(1149)">2×</value>
+    <value condition="$EXP[Exp_DialogSlider_Adjustment]">60</value>
+    <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.6</value>
+    <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">36</value>
+    <value condition="$EXP[Exp_DialogSlider_ToneMap]">3.0</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_50">
+    <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.20</value>
+    <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">+0.25</value>
+    <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">+1.0</value>
+    <value condition="$EXP[Exp_DialogSlider_VerticalShift]">+0.5</value>
+    <value condition="$EXP[Exp_DialogSlider_Zoom]">1.4</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_56">
+    <value condition="Window.IsVisible(1149)">4×</value>
+    <value condition="$EXP[Exp_DialogSlider_Adjustment]">70</value>
+    <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.7</value>
+    <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">42</value>
+    <value condition="$EXP[Exp_DialogSlider_ToneMap]">3.5</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_60">
+    <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.30</value>
+    <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">+0.50</value>
+    <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">+2.0</value>
+    <value condition="$EXP[Exp_DialogSlider_VerticalShift]">+1.0</value>
+    <value condition="$EXP[Exp_DialogSlider_Zoom]">1.6</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_64">
+    <value condition="Window.IsVisible(1149)">8×</value>
+    <value condition="$EXP[Exp_DialogSlider_Adjustment]">80</value>
+    <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.8</value>
+    <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">48</value>
+    <value condition="$EXP[Exp_DialogSlider_ToneMap]">4.0</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_72">
+    <value condition="Window.IsVisible(1149)">16×</value>
+    <value condition="$EXP[Exp_DialogSlider_Adjustment]">90</value>
+    <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.9</value>
+    <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">54</value>
+    <value condition="$EXP[Exp_DialogSlider_ToneMap]">4.5</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_8">
+    <value condition="Window.IsVisible(1149)">16×</value>
+    <value condition="$EXP[Exp_DialogSlider_Adjustment]">10</value>
+    <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.1</value>
+    <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">6</value>
+    <value condition="$EXP[Exp_DialogSlider_ToneMap]">0.5</value>
+  </variable>
+  <variable name="Label_DialogSlider_RulerTick_80">
+    <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.50</value>
+    <value condition="Window.IsVisible(1149)">FF 32×</value>
+    <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">+1.00</value>
+    <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">+4.0</value>
+    <value condition="$EXP[Exp_DialogSlider_VerticalShift]">+2.0</value>
+    <value condition="$EXP[Exp_DialogSlider_Zoom]">2.0</value>
+    <value condition="$EXP[Exp_DialogSlider_Adjustment]">100</value>
+    <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">1.0</value>
+    <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">60</value>
+    <value condition="$EXP[Exp_DialogSlider_ToneMap]">5.0</value>
+  </variable>
+</includes>

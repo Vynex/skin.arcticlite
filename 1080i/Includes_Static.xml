@@ -1,0 +1,291 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<includes>
+  <include name="skinvariables-homewidgets-wall">
+    <include content="Hub_Wall_Widget">
+      <param name="id">501</param>
+      <param name="content">special://skin/extras/playlists/InProgressMovies.xsp</param>
+      <param name="include">List_Landscape_Wall</param>
+      <param name="target">videos</param>
+      <param name="sortby" />
+      <param name="sortorder">ascending</param>
+      <param name="limit" />
+      <param name="visible">String.IsEqual(Container(601).ListItem.Property(guid),guid-a9ffe664) + [True]</param>
+      <param name="include_content">Object_Null</param>
+    </include>
+    <include content="Hub_Wall_Widget">
+      <param name="id">502</param>
+      <param name="content">special://skin/extras/playlists/InProgressEpisodes.xsp</param>
+      <param name="include">List_Landscape_Wall</param>
+      <param name="target">videos</param>
+      <param name="sortby" />
+      <param name="sortorder">ascending</param>
+      <param name="limit" />
+      <param name="visible">String.IsEqual(Container(601).ListItem.Property(guid),guid-336c655f) + [True]</param>
+      <param name="include_content">Object_Null</param>
+    </include>
+    <include content="Hub_Wall_Widget">
+      <param name="id">503</param>
+      <param name="content">special://skin/extras/playlists/NewMovies.xsp</param>
+      <param name="include">List_Landscape_Wall</param>
+      <param name="target">videos</param>
+      <param name="sortby" />
+      <param name="sortorder">ascending</param>
+      <param name="limit" />
+      <param name="visible">String.IsEqual(Container(601).ListItem.Property(guid),guid-95a8594c) + [True]</param>
+      <param name="include_content">Object_Null</param>
+    </include>
+    <include content="Hub_Wall_Widget">
+      <param name="id">504</param>
+      <param name="content">special://skin/extras/playlists/NewShows.xsp</param>
+      <param name="include">List_Landscape_Wall</param>
+      <param name="target">videos</param>
+      <param name="sortby" />
+      <param name="sortorder">ascending</param>
+      <param name="limit" />
+      <param name="visible">String.IsEqual(Container(601).ListItem.Property(guid),guid-2e86706d) + [True]</param>
+      <param name="include_content">Object_Null</param>
+    </include>
+    <include content="Hub_Wall_Widget">
+      <param name="id">505</param>
+      <param name="content">special://skin/extras/playlists/RecentTvShows.xsp</param>
+      <param name="include">List_Landscape_Wall</param>
+      <param name="target">videos</param>
+      <param name="sortby" />
+      <param name="sortorder">ascending</param>
+      <param name="limit" />
+      <param name="visible">String.IsEqual(Container(601).ListItem.Property(guid),guid-0346d13b) + [True]</param>
+      <param name="include_content">Object_Null</param>
+    </include>
+    <animation effect="slide" start="0" end="0,260" time="400" tween="quadratic" reversible="false" condition="$EXP[Exp_Hubs_Spotlight_SlideDown]">Conditional</animation>
+    <animation effect="slide" end="0" start="0,260" time="400" tween="quadratic" reversible="false" condition="![$EXP[Exp_Hubs_Spotlight_SlideDown]]">Conditional</animation>
+  </include>
+  <include name="skinvariables-homewidgets-wall-selector">
+    <item>
+      <label>On Deck</label>
+      <property name="guid">guid-a9ffe664</property>
+      <property name="widget_id">$NUMBER[501]</property>
+      <property name="show_overlay">true</property>
+      <property name="hide_overlay" />
+      <onclick>ActivateWindow(videos,special://skin/extras/playlists/InProgressMovies.xsp,return)</onclick>
+      <visible>!Integer.IsEqual(Container(501).NumItems,0) | Container(501).IsUpdating</visible>
+    </item>
+    <item>
+      <label>In-Progress</label>
+      <property name="guid">guid-336c655f</property>
+      <property name="widget_id">$NUMBER[502]</property>
+      <property name="show_overlay">true</property>
+      <property name="hide_overlay" />
+      <onclick>ActivateWindow(videos,special://skin/extras/playlists/InProgressEpisodes.xsp,return)</onclick>
+      <visible>!Integer.IsEqual(Container(502).NumItems,0) | Container(502).IsUpdating</visible>
+    </item>
+    <item>
+      <label>New Movies</label>
+      <property name="guid">guid-95a8594c</property>
+      <property name="widget_id">$NUMBER[503]</property>
+      <property name="show_overlay">true</property>
+      <property name="hide_overlay" />
+      <onclick>ActivateWindow(videos,special://skin/extras/playlists/NewMovies.xsp,return)</onclick>
+      <visible>!Integer.IsEqual(Container(503).NumItems,0) | Container(503).IsUpdating</visible>
+    </item>
+    <item>
+      <label>New Shows</label>
+      <property name="guid">guid-2e86706d</property>
+      <property name="widget_id">$NUMBER[504]</property>
+      <property name="show_overlay">true</property>
+      <property name="hide_overlay" />
+      <onclick>ActivateWindow(videos,special://skin/extras/playlists/NewShows.xsp,return)</onclick>
+      <visible>!Integer.IsEqual(Container(504).NumItems,0) | Container(504).IsUpdating</visible>
+    </item>
+    <item>
+      <label>Recent Shows</label>
+      <property name="guid">guid-0346d13b</property>
+      <property name="widget_id">$NUMBER[505]</property>
+      <property name="show_overlay">true</property>
+      <property name="hide_overlay" />
+      <onclick>ActivateWindow(videos,special://skin/extras/playlists/RecentTvShows.xsp,return)</onclick>
+      <visible>!Integer.IsEqual(Container(505).NumItems,0) | Container(505).IsUpdating</visible>
+    </item>
+  </include>
+  <include name="skinvariables-homewidgets-wall-info">
+    <include content="Hub_Wall_Info">
+      <param name="id">501</param>
+    </include>
+    <include content="Hub_Wall_Info">
+      <param name="id">502</param>
+    </include>
+    <include content="Hub_Wall_Info">
+      <param name="id">503</param>
+    </include>
+    <include content="Hub_Wall_Info">
+      <param name="id">504</param>
+    </include>
+    <include content="Hub_Wall_Info">
+      <param name="id">505</param>
+    </include>
+  </include>
+  <include name="skinvariables-ratingsmovies">
+    <definition>
+      <control type="group">
+        <visible>false</visible>
+      </control>
+    </definition>
+  </include>
+  <include name="skinvariables-ratingsmovies-counts">
+    <definition>
+      <control type="group">
+        <visible>false</visible>
+      </control>
+    </definition>
+  </include>
+  <include name="skinvariables-ratingstvshows">
+    <definition>
+      <control type="group">
+        <visible>false</visible>
+      </control>
+    </definition>
+  </include>
+  <include name="skinvariables-ratingstvshows-counts">
+    <definition>
+      <control type="group">
+        <visible>false</visible>
+      </control>
+    </definition>
+  </include>
+  <include name="skinvariables-ratingsepisodes">
+    <definition>
+      <control type="group">
+        <visible>false</visible>
+      </control>
+    </definition>
+  </include>
+  <include name="skinvariables-ratingsepisodes-counts">
+    <definition>
+      <control type="group">
+        <visible>false</visible>
+      </control>
+    </definition>
+  </include>
+  <include name="skinvariables-powermenu-staticitems">
+    <item>
+      <label>$LOCALIZE[1036]</label>
+      <icon>special://skin/extras/icons/favourites2.png</icon>
+      <property name="path">ActivateWindow(1160)</property>
+      <property name="menu">powermenu</property>
+      <property name="mode" />
+      <property name="node" />
+      <property name="item">$NUMBER[0]</property>
+      <property name="guid">guid-c79510ab</property>
+      <property name="target" />
+      <property name="fanart" />
+      <onclick>Dialog.Close(1170,true)</onclick>
+      <onclick>ActivateWindow(1160)</onclick>
+      <visible>True</visible>
+    </item>
+    <item>
+      <label>$LOCALIZE[7]</label>
+      <icon>special://skin/extras/icons/filebox.png</icon>
+      <property name="path">ActivateWindow(filemanager)</property>
+      <property name="menu">powermenu</property>
+      <property name="mode" />
+      <property name="node" />
+      <property name="item">$NUMBER[1]</property>
+      <property name="guid">guid-d8c19afa</property>
+      <property name="target" />
+      <property name="fanart" />
+      <onclick>Dialog.Close(1170,true)</onclick>
+      <onclick>ActivateWindow(filemanager)</onclick>
+      <visible>True</visible>
+    </item>
+    <item>
+      <label>$LOCALIZE[13009]</label>
+      <icon>special://skin/extras/icons/power.png</icon>
+      <property name="path">Quit()</property>
+      <property name="menu">powermenu</property>
+      <property name="mode" />
+      <property name="node" />
+      <property name="item">$NUMBER[2]</property>
+      <property name="guid">guid-4741b890</property>
+      <property name="target" />
+      <property name="fanart" />
+      <onclick>Dialog.Close(1170,true)</onclick>
+      <onclick>Quit()</onclick>
+      <visible>True</visible>
+    </item>
+  </include>
+  <include name="skinvariables-powertray-staticitems">
+    <item>
+      <label />
+      <visible>false</visible>
+    </item>
+  </include>
+  <expression name="Exp_View_500">![Container.Content(images) | Container.Content(videos) | Container.Content(episodes) | Container.Content(musicvideos) | Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(actors) | Container.Content(seasons) | Container.Content(songs)]</expression>
+  <expression name="Exp_View_500_Include">true</expression>
+  <expression name="Exp_View_501">[Container.Content(images) | Container.Content(videos) | Container.Content(episodes) | Container.Content(musicvideos)]</expression>
+  <expression name="Exp_View_501_Include">true</expression>
+  <expression name="Exp_View_502">[Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(actors)]</expression>
+  <expression name="Exp_View_502_Include">true</expression>
+  <expression name="Exp_View_503">false</expression>
+  <expression name="Exp_View_503_Include">false</expression>
+  <expression name="Exp_View_504">false</expression>
+  <expression name="Exp_View_504_Include">false</expression>
+  <expression name="Exp_View_505">false</expression>
+  <expression name="Exp_View_505_Include">false</expression>
+  <expression name="Exp_View_506">false</expression>
+  <expression name="Exp_View_506_Include">false</expression>
+  <expression name="Exp_View_510">false</expression>
+  <expression name="Exp_View_510_Include">false</expression>
+  <expression name="Exp_View_511">false</expression>
+  <expression name="Exp_View_511_Include">false</expression>
+  <expression name="Exp_View_512">false</expression>
+  <expression name="Exp_View_512_Include">false</expression>
+  <expression name="Exp_View_513">false</expression>
+  <expression name="Exp_View_513_Include">false</expression>
+  <expression name="Exp_View_514">false</expression>
+  <expression name="Exp_View_514_Include">false</expression>
+  <expression name="Exp_View_515">false</expression>
+  <expression name="Exp_View_515_Include">false</expression>
+  <expression name="Exp_View_516">false</expression>
+  <expression name="Exp_View_516_Include">false</expression>
+  <expression name="Exp_View_520">false</expression>
+  <expression name="Exp_View_520_Include">false</expression>
+  <expression name="Exp_View_521">[Container.Content(seasons)]</expression>
+  <expression name="Exp_View_521_Include">true</expression>
+  <expression name="Exp_View_522">false</expression>
+  <expression name="Exp_View_522_Include">false</expression>
+  <expression name="Exp_View_523">false</expression>
+  <expression name="Exp_View_523_Include">false</expression>
+  <expression name="Exp_View_524">false</expression>
+  <expression name="Exp_View_524_Include">false</expression>
+  <expression name="Exp_View_526">false</expression>
+  <expression name="Exp_View_526_Include">false</expression>
+  <expression name="Exp_View_527">false</expression>
+  <expression name="Exp_View_527_Include">false</expression>
+  <expression name="Exp_View_528">false</expression>
+  <expression name="Exp_View_528_Include">false</expression>
+  <expression name="Exp_View_550">false</expression>
+  <expression name="Exp_View_550_Include">false</expression>
+  <expression name="Exp_View_551">false</expression>
+  <expression name="Exp_View_551_Include">false</expression>
+  <expression name="Exp_View_552">false</expression>
+  <expression name="Exp_View_552_Include">false</expression>
+  <expression name="Exp_View_553">false</expression>
+  <expression name="Exp_View_553_Include">false</expression>
+  <expression name="Exp_View_554">false</expression>
+  <expression name="Exp_View_554_Include">false</expression>
+  <expression name="Exp_View_555">false</expression>
+  <expression name="Exp_View_555_Include">false</expression>
+  <expression name="Exp_View_556">false</expression>
+  <expression name="Exp_View_556_Include">false</expression>
+  <expression name="Exp_View_580">false</expression>
+  <expression name="Exp_View_580_Include">false</expression>
+  <expression name="Exp_View_581">false</expression>
+  <expression name="Exp_View_581_Include">false</expression>
+  <expression name="Exp_View_582">[Container.Content(songs)]</expression>
+  <expression name="Exp_View_582_Include">true</expression>
+  <expression name="Exp_View_583">false</expression>
+  <expression name="Exp_View_583_Include">false</expression>
+  <expression name="Exp_View_584">false</expression>
+  <expression name="Exp_View_584_Include">false</expression>
+  <expression name="Exp_View_585">false</expression>
+  <expression name="Exp_View_585_Include">false</expression>
+</includes>

@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<includes>
+  <include name="Color_SelectedText">
+    <textcolor>$VAR[ColorSelected]</textcolor>
+    <selectedcolor>$VAR[ColorSelected]</selectedcolor>
+  </include>
+  <include name="Color_SelectedImage">
+    <param name="variant" />
+    <definition>
+      <colordiffuse>$VAR[ColorSelected$PARAM[variant]]</colordiffuse>
+    </definition>
+  </include>
+  <variable name="Color_Directory">
+    <value condition="Skin.HasSetting(Ratings.EnableColor)">color</value>
+    <value>monochrome</value>
+  </variable>
+  <variable name="ColorHighlight">
+    <value condition="!String.IsEmpty(Skin.String(focuscolor.name))">$INFO[Skin.String(focuscolor.name)]</value>
+    <value>ffffffff</value>
+  </variable>
+  <variable name="ColorGradient">
+    <value condition="!String.IsEmpty(Skin.String(gradientcolor.name))">$INFO[Skin.String(gradientcolor.name)]</value>
+    <value>ff00b8d4</value>
+  </variable>
+  <variable name="ColorFocusTexture">
+    <value condition="$EXP[Exp_Gradient]">ffffffff</value>
+    <value>$VAR[ColorHighlight]</value>
+  </variable>
+  <variable name="ColorWatchedProgress">
+    <value condition="!String.IsEmpty(Skin.String(watchedprogresscolor.name))">$INFO[Skin.String(watchedprogresscolor.name)]</value>
+    <value>ff03b585</value>
+  </variable>
+  <variable name="ColorMousePointer">
+    <value condition="!String.IsEmpty(Skin.String(mousepointercolor.name))">$INFO[Skin.String(mousepointercolor.name)]</value>
+    <value>bf999999</value>
+  </variable>
+  <variable name="ColorBanner_series_premiere">
+    <value condition="!String.IsEmpty(Skin.String(series_premiere_color.name))">$INFO[Skin.String(series_premiere_color.name)]</value>
+    <value>ff0385b5</value>
+  </variable>
+  <variable name="ColorBanner_season_premiere">
+    <value condition="!String.IsEmpty(Skin.String(season_premiere_color.name))">$INFO[Skin.String(season_premiere_color.name)]</value>
+    <value>ff03b585</value>
+  </variable>
+  <variable name="ColorBanner_mid_season_premiere">
+    <value condition="!String.IsEmpty(Skin.String(mid_season_premiere_color.name))">$INFO[Skin.String(mid_season_premiere_color.name)]</value>
+    <value>ff85b503</value>
+  </variable>
+  <variable name="ColorBanner_series_finale">
+    <value condition="!String.IsEmpty(Skin.String(series_finale_color.name))">$INFO[Skin.String(series_finale_color.name)]</value>
+    <value>ff8503b5</value>
+  </variable>
+  <variable name="ColorBanner_season_finale">
+    <value condition="!String.IsEmpty(Skin.String(season_finale_color.name))">$INFO[Skin.String(season_finale_color.name)]</value>
+    <value>ffb50385</value>
+  </variable>
+  <variable name="ColorBanner_mid_season_finale">
+    <value condition="!String.IsEmpty(Skin.String(mid_season_finale_color.name))">$INFO[Skin.String(mid_season_finale_color.name)]</value>
+    <value>ffb58503</value>
+  </variable>
+  <variable name="ColorBanner_video_version">
+    <value condition="!String.IsEmpty(Skin.String(video_version_color.name))">$INFO[Skin.String(video_version_color.name)]</value>
+    <value>ff181818</value>
+  </variable>
+  <variable name="ColorSelected_30">
+    <value condition="!Skin.HasSetting(RevertSelectedText)">4d272727</value>
+    <value>4dffffff</value>
+  </variable>
+  <variable name="ColorSelected">
+    <value condition="!Skin.HasSetting(RevertSelectedText)">ff272727</value>
+    <value>ffffffff</value>
+  </variable>
+  <variable name="ColorSettingsToggleButtonHighlight">
+    <value condition="[Control.HasFocus(20) + !System.HasVisibleModalDialog]">00ffffff</value>
+    <value>$VAR[ColorFocusTexture]</value>
+  </variable>
+  <variable name="ColorSettingsToggleButtonText">
+    <value condition="[Control.HasFocus(20) + !System.HasVisibleModalDialog]">main_fg_70</value>
+    <value>$VAR[ColorSelected]</value>
+  </variable>
+  <variable name="ColorDialogSettingsFocus">
+    <value condition="Window.IsVisible(DialogSlider.xml)">00ffffff</value>
+    <value>$VAR[ColorFocusTexture]</value>
+  </variable>
+  <variable name="ColorDialogSettingsFocusText">
+    <value condition="Window.IsVisible(DialogSlider.xml)">main_fg_70</value>
+    <value>$VAR[ColorSelected]</value>
+  </variable>
+  <variable name="ColorDialogSettingsFocusArrow">
+    <value condition="Window.IsVisible(DialogSlider.xml)">main_soft</value>
+    <value>$VAR[ColorSelected]</value>
+  </variable>
+  <variable name="ColorDialogSettingsFocusNib">
+    <value condition="Window.IsVisible(DialogSlider.xml)">main_hard</value>
+    <value>$VAR[ColorSelected]</value>
+  </variable>
+  <variable name="ColorBackground">
+    <value>main_bg_100</value>
+  </variable>
+</includes>
